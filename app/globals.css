@@ -215,6 +215,10 @@
     scroll-behavior: smooth;
     overflow-x: hidden;
   }
+  /* Lenis drives the smoothing itself; CSS smooth scroll would fight it. */
+  html.lenis.lenis-smooth {
+    scroll-behavior: auto;
+  }
 
   * {
     @apply border-border outline-ring/50;

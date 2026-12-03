@@ -8,6 +8,7 @@ import { SITE_URL } from "@/lib/site"
 import "./globals.css"
 import "./redesign.css"
 import { WhatsAppFloat } from "@/components/site/whatsapp"
+import { SmoothScroll } from "@/components/site/smooth-scroll"
 
 // --font-inter: the self-hosted Inter, used by app/redesign.css (next/font renames the family).
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
@@ -91,6 +92,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className={`${inter.className} ${inter.variable} antialiased overflow-x-hidden`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }} />
         {children}
+        <SmoothScroll />
         <WhatsAppFloat />
         <WebVitalsReporter />
         <SecurityMonitor />

@@ -118,7 +118,7 @@ function MobileDrawer({ onClose }: { onClose: () => void }) {
     return () => { root.style.overflow = "" }
   }, [])
   return (
-    <div className="ipm-drawer" id="ipm-drawer" role="dialog" aria-modal="true" aria-label="Menu" onKeyDown={(e) => { if (e.key === "Escape") onClose() }}>
+    <div className="ipm-drawer" id="ipm-drawer" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Menu" onKeyDown={(e) => { if (e.key === "Escape") onClose() }}>
       <div className="ipm-drawer-head">
         <Link href="/" className="ipm-home" onClick={onClose}>Accueil</Link>
         <button ref={closeRef} type="button" className="ipm-close" aria-label="Fermer le menu" onClick={onClose}>×</button>
