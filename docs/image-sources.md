@@ -58,3 +58,12 @@ Earlier Unsplash placeholders (call-center team, laptop team, conference room) w
   « Équipe Incubia en action », which implies stock models are the INCUBIA team. To fix in source.
 - Free libraries (Unsplash, Pexels, checked 20/11/2026) have very few photos of Algerian
   professionals at work; most "Algeria" results are cities, landscapes and portraits.
+
+## Candidates 03/12/2026 — awaiting owner approval (NOT in `public/`, NOT on the site)
+
+| Candidate | Page / section | Tool & model | Prompt ID | Generated | Review | Status |
+|---|---|---|---|---|---|---|
+| `preview/feel-better/candidates/prospection-a.png` (1024×688) | Prospection B2B, band under hero | Higgsfield, GPT Image 2.6 (`gpt_image_2_6`) | S1b | 03/12/2026 | No visible hand/face artefacts, documents unreadable, no logos. City view could read as Oran/Algiers: not presented as INCUBIA's office. Resolution too low for a 1080px-wide band at 2×: regenerate at 2k once approved. | Candidate — owner approval needed |
+| `preview/feel-better/candidates/prospection-b.png` (2016×1344) | same | Higgsfield, Soul 2.0 (`text2image_soul_v2`) | S1b | 03/12/2026 | **Rejected:** glowing holographic disc over the man's face, garbled printed text ("NIIPETCN"). | Rejected |
+
+Higgsfield commercial-use terms for the owner's plan (Plus): **not verified yet** — check them in the Higgsfield account before publishing (CLAUDE.md §4).

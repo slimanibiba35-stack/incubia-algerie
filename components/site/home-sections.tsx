@@ -65,10 +65,10 @@ export function HomePoles() {
 
 // Text of the live "Comment On Travaille" section.
 const method: [string, string][] = [
-  ["Diagnostic Gratuit", "Échangez 1h avec nos experts pour identifier vos blocages commerciaux et digitaux."],
-  ["Stratégie Sur-Mesure", "Nous élaborons un plan d'action adapté à votre secteur, votre budget et vos objectifs."],
-  ["Exécution Accompagnée", "Notre équipe met en place les outils, lance les campagnes et forme vos équipes."],
-  ["Résultats Mesurables", "Suivi des KPIs, optimisation continue et reporting mensuel de vos performances."],
+  ["Diagnostic gratuit", "Échangez 1h avec nos experts pour identifier vos blocages commerciaux et digitaux."],
+  ["Stratégie sur mesure", "Nous élaborons un plan d'action adapté à votre secteur, votre budget et vos objectifs."],
+  ["Exécution accompagnée", "Notre équipe met en place les outils, lance les campagnes et forme vos équipes."],
+  ["Résultats mesurables", "Suivi des KPIs, optimisation continue et reporting mensuel de vos performances."],
 ]
 
 export function HomeMethod() {
@@ -94,10 +94,10 @@ export function HomeMethod() {
 
 // Text of the live "Pourquoi Choisir Incubia" section.
 const why: [string, string][] = [
-  ["Expertise Locale", "Nous connaissons le marché algérien, ses réglementations et ses opportunités B2B."],
-  ["Équipe B2B Expérimentée", "Des consultants qui ont vendu, closé et structuré des entreprises en Algérie."],
-  ["Services Complètes", "Prospection, digitalisation, publicité, community management : tout sous un même toit."],
-  ["Résultats Mesurables", "KPIs clairs, reporting mensuel et optimisation continue de vos performances."],
+  ["Expertise locale", "Nous connaissons le marché algérien, ses réglementations et ses opportunités B2B."],
+  ["Équipe B2B expérimentée", "Des consultants qui ont vendu, closé et structuré des entreprises en Algérie."],
+  ["Services complets", "Prospection, digitalisation, publicité, community management : tout sous un même toit."],
+  ["Résultats mesurables", "KPIs clairs, reporting mensuel et optimisation continue de vos performances."],
 ]
 
 export function HomeWhy() {
@@ -114,6 +114,68 @@ export function HomeWhy() {
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  )
+}
+
+// Text of the live "Réalisations" section, laid out as ruled columns (feel-better pass, 03/12/2026).
+const results: [string, string][] = [
+  ["Offres clarifiées", "Refonte du discours, hiérarchisation des messages et meilleure lisibilité commerciale."],
+  ["Parcours digital remis à plat", "Sites, pages et campagnes recadrés pour servir la prise de contact et la conversion."],
+  ["Pilotage plus concret", "Des équipes qui suivent enfin les bons indicateurs et savent quoi relancer en priorité."],
+]
+
+export function HomeResults() {
+  return (
+    <section className="ip-results" aria-labelledby="ip-results-title">
+      <div className="ip-container">
+        <div className="ip-split-head">
+          <h2 id="ip-results-title" className="ip-big">Des transformations visibles sur les offres, les outils et l’organisation commerciale.</h2>
+          <p>Nous intervenons sur des chantiers concrets, pas sur des promesses abstraites. Voici le type d’impact que nos clients recherchent.</p>
+        </div>
+        <ul className="ip-results-list">
+          {results.map(([t, d], i) => (
+            <li key={t}>
+              <span className="ip-results-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </li>
+          ))}
+        </ul>
+        <Link className="ip-btn ip-btn--outline" href="/realisations">Voir les réalisations<Arrow /></Link>
+      </div>
+    </section>
+  )
+}
+
+function Check() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m5 12.5 4.3 4.3L19 7.2" />
+    </svg>
+  )
+}
+
+// Closing call to action. Paragraph and reassurances are the live text; the heading replaces
+// "Prêt à booster votre activité ?" with the offer itself (owner to approve).
+export function HomeCta() {
+  return (
+    <section className="ip-cta" aria-labelledby="ip-cta-title">
+      <div className="ip-container">
+        <div className="ip-cta-inner">
+          <h2 id="ip-cta-title" className="ip-big">Commencez par un diagnostic gratuit</h2>
+          <p>Obtenez un diagnostic gratuit de votre stratégie digitale et commerciale. Nos experts B2B vous orientent vers les meilleures actions.</p>
+          <div className="ip-ctas">
+            <Link className="ip-btn ip-btn--light" href="/contact">Obtenir un diagnostic gratuit<Arrow /></Link>
+            <Link className="ip-btn ip-btn--ghost" href="/services">Voir nos services</Link>
+          </div>
+          <ul className="ip-cta-notes">
+            <li><Check />Diagnostic 100&nbsp;% gratuit</li>
+            <li><Check />Sans engagement</li>
+            <li><Check />Réponse sous 24&nbsp;h</li>
+          </ul>
+        </div>
       </div>
     </section>
   )

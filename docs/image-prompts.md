@@ -91,3 +91,11 @@ The Contact page says the head office is in Oran. An AI-generated "Oran" would s
 - [ ] Light and colour match the rest of the set.
 - [ ] Nothing suggests these people are INCUBIA staff or clients.
 - [ ] The tool's terms allow commercial use on your plan. Record this in `docs/image-sources.md`.
+
+---
+
+## Round 03/12/2026 — Higgsfield (branch `polish/feel-better`)
+
+### S1b — Prospection B2B band (Higgsfield) · `--aspect_ratio 3:2`
+Prompt sent (shared style + S1 + negative, condensed for the tool's single prompt field):
+> Editorial corporate photography for a premium consulting firm, full-frame camera, 35mm lens at f/2.8, natural daylight from large windows, soft believable shadows, restrained warm-neutral colour grading, realistic skin texture, natural unposed expressions, candid working moment, calm and sophisticated mood. Contemporary office in a Mediterranean North African city, white facades and palm trees softly out of focus through the windows. A small Algerian business-development team of two at work: a woman in her thirties on a phone call with a slim headset, and a male colleague beside her reviewing a list of prospects on a laptop and marking names on a printout. They are concentrated and mid-task. Side view along the desk. Faces and the key action in the middle horizontal band of the frame. Screens and documents blurred and unreadable. No holograms, no neon, no handshake, no pointing at screen, no posing at camera, no readable text, no logos, no watermark, no distorted hands, no plastic skin, no HDR.

@@ -22,12 +22,12 @@
 .ip-badge { display: inline-block; padding: 6px 16px; border-radius: 9999px; margin-bottom: 20px; background: rgba(27,26,254,.08); color: var(--blue); font-size: 14px; font-weight: 600; }
 
 .ip-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.ip-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 26px; border-radius: 9999px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform .15s ease, background-color .15s, border-color .15s, color .15s; }
+.ip-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 26px; border-radius: 9999px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform .15s ease-out, scale .15s ease-out, background-color .15s, border-color .15s, color .15s; }
 .ip-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
-.ip-btn:hover { transform: translateY(-1px); }
+@media (hover: hover) { .ip-btn:hover { transform: translateY(-1px); } }
 .ip-btn:focus-visible, .ip-dir a:focus-visible, .ip-steps-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.ip-btn--primary { background: var(--blue); color: #fff; box-shadow: 0 10px 25px rgba(27,26,254,.25); }
-.ip-btn--outline { border: 1px solid var(--border); background: #fff; color: var(--head); }
+.ip-btn--primary { background: var(--blue, #1B1AFE); color: #fff; box-shadow: 0 10px 25px rgba(27,26,254,.25); }
+.ip-btn--outline { border: 1px solid var(--border, #E7EBE9); background: #fff; color: var(--head, #0D1F1A); }
 .ip-btn--wa svg { color: #075E54; }
 .ip-btn--outline:hover { border-color: #075E54; color: #075E54; }
 
@@ -158,10 +158,10 @@ html, body, main { overflow-x: clip !important; overflow-y: visible !important; 
 @media (prefers-reduced-motion: reduce) { .ip-card2-media { clip-path: none !important; transition: none; } .ip-card2-media img { transform: none !important; transition: none; } }
 
 /* ================= Structure inspired by suzaliconseil.com — Incubia tokens only ================= */
-.ip-poles, .ip-method, .ip-why { font-family: var(--font-inter), system-ui, sans-serif; color: #0D1F1A;
+.ip-poles, .ip-method, .ip-why, .ip-results, .ip-cta, .ip-faq { font-family: var(--font-inter), system-ui, sans-serif; color: #0D1F1A;
   /* These sections sit outside [data-incubia-preview], so they need the brand tokens too (button colours). */
   --blue: #1B1AFE; --head: #0D1F1A; --body: #47534E; --border: #E7EBE9; --surface: #F9FAF9; --ease: cubic-bezier(.22, 1, .36, 1); }
-.ip-poles *, .ip-method *, .ip-why * { box-sizing: border-box; }
+.ip-poles *, .ip-method *, .ip-why *, .ip-results *, .ip-cta * { box-sizing: border-box; }
 .ip-big { margin: 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.02; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
 .ip-split-head { display: grid; gap: 20px; align-items: end; margin-bottom: 48px; }
 .ip-split-head p { margin: 0; max-width: 28rem; font-size: 17px; line-height: 1.6; color: #47534E; }
@@ -211,14 +211,12 @@ html, body, main { overflow-x: clip !important; overflow-y: visible !important; 
 .ip-why-rows p { margin: 0; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.85); max-width: 36rem; }
 
 /* FAQ (live section restyled): heading left, rows with + on the right */
-#faq.ip-faq > div:first-child { display: none; }                                  /* blurred blobs */
 #faq.ip-faq > .max-w-4xl { max-width: 1280px; display: grid; gap: 40px; }
 #faq.ip-faq .text-center { text-align: left; margin-bottom: 0; }
-#faq.ip-faq .text-center > div:first-child { display: none; }                     /* gradient icon circle */
 #faq.ip-faq .text-center h2 { font-size: clamp(36px, 5vw, 64px) !important; line-height: 1.02; letter-spacing: -.035em; }
 #faq.ip-faq .text-center p { margin: 0; }
 #faq.ip-faq [data-slot="accordion"] > * + * { margin-top: 0 !important; }
-#faq.ip-faq [data-slot="accordion-item"] { border: 0 !important; border-bottom: 1px solid #E7EBE9 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; background: transparent !important; }
+#faq.ip-faq [data-slot="accordion-item"] { border: 0 !important; border-bottom: 1px solid #E7EBE9 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; background: transparent !important; overflow: visible !important; }
 #faq.ip-faq [data-slot="accordion-trigger"] span.flex-shrink-0 { display: none; }   /* number bubbles */
 #faq.ip-faq [data-slot="accordion-trigger"] > svg { display: none; }
 #faq.ip-faq [data-slot="accordion-trigger"]::after { content: "+"; flex: 0 0 32px; height: 32px; border-radius: 50%; border: 1px solid #E7EBE9; display: flex; align-items: center; justify-content: center; font-weight: 400; font-size: 20px; color: #1B1AFE; transition: transform .2s; }
@@ -327,7 +325,7 @@ html, body, main { overflow-x: clip !important; overflow-y: visible !important; 
 .ipm-h { margin: 0 0 12px; font-size: 32px; font-weight: 700; letter-spacing: -.025em; color: #0D1F1A; line-height: 1.1; }
 .ipm-sub { margin: 0 0 24px; font-size: 16px; line-height: 1.55; color: #47534E; }
 .ipm-all { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 9999px;
-  background: rgba(27,26,254,.08); color: #1B1AFE; font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color .2s; }
+  background: rgba(27,26,254,.08); color: #1B1AFE; font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color .2s, scale .15s ease-out; }
 .ipm-all:hover { background: rgba(27,26,254,.14); }
 .ipm-all svg, .ipm-go svg { width: 18px; height: 18px; }
 .ipm-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -408,9 +406,9 @@ html, body, main { overflow-x: clip !important; overflow-y: visible !important; 
 .ipa-h2 { margin: 0 0 20px; font-size: clamp(30px, 4vw, 48px); line-height: 1.1; font-weight: 700; letter-spacing: -.025em; }
 .ipa-h2 span, .ipa-hero h1 span { color: var(--blue); }
 .ipa-p { margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: var(--body); max-width: 38rem; }
-.ipa-btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 9999px; background: var(--blue); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; transition: transform .15s; }
+.ipa-btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 9999px; background: var(--blue); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; transition: transform .15s ease-out, scale .15s ease-out; }
 .ipa-btn svg { width: 16px; height: 16px; }
-.ipa-btn:hover { transform: translateY(-1px); }
+@media (hover: hover) { .ipa-btn:hover { transform: translateY(-1px); } }
 .ipa a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
 /* Hero: navy panel + photo */
@@ -501,3 +499,50 @@ html, body, main { overflow-x: clip !important; overflow-y: visible !important; 
   text-decoration: none; box-shadow: 0 8px 24px rgba(13,31,26,.25); }
 .ip-wa-float svg { width: 22px; height: 22px; }
 @media (max-width: 640px) { .ip-wa-float span { display: none; } .ip-wa-float { width: 52px; padding: 0; justify-content: center; right: 16px; bottom: 16px; } }
+
+/* ================= Feel-better pass (03/12/2026) — existing Incubia tokens only ================= */
+/* Keyboard focus: the shared Button / Accordion classes drew a 12 %-alpha teal ring (invisible).
+   Same ring as the rest of the redesign: 3px brand blue, offset 3px. */
+[data-slot="button"]:focus-visible, [data-slot="accordion-trigger"]:focus-visible { outline: 3px solid #1B1AFE; outline-offset: 3px; }
+
+/* Press feedback: scale to .96 over 150 ms, never on disabled controls (brief feedback, kept under reduced motion). */
+.ip-pole-cta, .ipm-cta, .ipm-wa, .ip-rail-btn, .ip-wa-float { transition: scale .15s ease-out; }
+.ip-btn, .ip-pole-cta, .ipa-btn, .ipm-all, .ipm-cta, .ipm-wa, .ip-rail-btn, .ip-wa-float, [data-slot="button"] { -webkit-tap-highlight-color: transparent; }
+:is(.ip-btn, .ip-pole-cta, .ipa-btn, .ipm-all, .ipm-cta, .ipm-wa, .ip-rail-btn, .ip-wa-float, [data-slot="button"]):not(:disabled):not([aria-disabled="true"]):active { scale: .96; }
+
+/* Photos: 1px inset edge so light images don't bleed into the white page. */
+.ip-hero-media img, .ip-card2-media img, .ip-band img, .ipa-hero-media img { outline: 1px solid rgba(0, 0, 0, .1); outline-offset: -1px; }
+
+/* Paragraphs: no lone last word. */
+.ip-lead, .ip-dir-lead, .ip-split-head p, .ip-steps2 p, .ip-why-rows p, .ip-man-lead, .ip-results p, .ip-cta p { text-wrap: pretty; }
+
+/* Réalisations — ruled columns instead of tinted gradient cards */
+.ip-results { background: #fff; padding: 96px 0; border-top: 1px solid #E7EBE9; }
+.ip-results .ip-big { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.1; letter-spacing: -.025em; }
+.ip-results-list { list-style: none; margin: 0 0 48px; padding: 0; display: grid; gap: 0; }
+.ip-results-list li { padding: 28px 0; border-top: 1px solid #E7EBE9; }
+.ip-results-n { display: block; margin-bottom: 16px; font-size: 14px; font-weight: 600; color: #1B1AFE; font-variant-numeric: tabular-nums; }
+.ip-results-list h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+.ip-results-list p { margin: 0; max-width: 32rem; font-size: 16px; line-height: 1.6; color: #47534E; }
+
+/* Closing call to action — solid brand blue, no gradient, glow or pattern */
+.ip-cta { background: #1B1AFE; color: #fff; padding: 96px 0; }
+.ip-cta-inner { max-width: 48rem; }
+.ip-cta .ip-big { margin-bottom: 20px; }
+.ip-cta p { margin: 0 0 32px; max-width: 40rem; font-size: 18px; line-height: 1.6; color: rgba(255, 255, 255, .88); }
+.ip-btn--light { background: #fff; color: #1B1AFE; }
+.ip-btn--light:focus-visible { outline-color: #fff; }
+.ip-cta .ip-btn--ghost { border: 1px solid rgba(255, 255, 255, .55); color: #fff; }
+@media (hover: hover) { .ip-cta .ip-btn--ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .08); } }
+.ip-cta .ip-btn:focus-visible { outline-color: #fff; }
+.ip-cta-notes { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; color: rgba(255, 255, 255, .88); }
+.ip-cta-notes li { display: inline-flex; align-items: center; gap: 8px; }
+.ip-cta-notes svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* FAQ footer line */
+.ip-faq-more { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 40px; }
+.ip-faq-more p { margin: 0; font-size: 17px; color: #47534E; }
+
+@media (min-width: 900px) { .ip-results-list { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+@media (min-width: 1024px) { .ip-results, .ip-cta { padding: 128px 0; } }
+@media (min-width: 900px) { #faq.ip-faq .ip-faq-more { grid-column: 2; margin-top: 0; } }
